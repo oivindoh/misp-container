@@ -17,7 +17,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.8.0@sha256:27b3230fbabb8c9ff3c66c864cf09dcd8a41aca82e5100679d109ef0eeb05741
+          image: quay.io/keycloak/keycloak:26.8.4-2@sha256:d6fa62cdbf02f731d58ecc23d26dc90d3696a7bd839d6452189ad19b454bb165
           args: ["start-dev", "--import-realm"]
           env:
             - name: KC_HEALTH_ENABLED

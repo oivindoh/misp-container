@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: redis
-          image: docker.io/library/redis:8.10.1-trixie@sha256:8a1efc5f479551822b47424ccae982026b633f28818eab0387348120a61e10e2
+          image: docker.io/library/redis:8.12.2-trixie@sha256:1a83f8503a70bf0197c8a1dbf96a12ade5954714e9170955cc6e9159431b7a71
           args: ["redis-server", "--requirepass", "$(REDIS_PASSWORD)", "--save", ""]
           envFrom:
             - configMapRef:
@@ -52,7 +52,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: core
-          image: ghcr.io/misp/misp-docker/misp-core:v2.5.50@sha256:ae32e751870fc7dab8bea3a6d16c41a9045f20d724e243c3125c1910e109c848
+          image: ghcr.io/misp/misp-docker/misp-core:v3.0.2@sha256:d96d2df31f84b5f84713a0976717d33b2d2350779cffe03e271c7680453baa5b
           envFrom:
             - configMapRef:
                 name: misp-25-env
@@ -86,7 +86,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: nginx
-          image: ghcr.io/misp/misp-docker/misp-nginx:v2.5.50@sha256:10d8a3af27f49ade99e8f4a8f75802f5d5c565eb38635ac110da9dfb84534c7e
+          image: ghcr.io/misp/misp-docker/misp-nginx:v3.0.2@sha256:59492e487a003ca62d5580ad8c26447deecd3e5b3d9570e99d8cf693c41a3876
           env:
             - name: FASTCGI_LISTEN
               value: core:9002
